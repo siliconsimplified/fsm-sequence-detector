@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>FSM Sequence Detector Designer | Silicon Simplified</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#293a55;--text:#edf4ff;--muted:#9db0c9;--blue:#62a8ff;--cyan:#61e0d0;--green:#66d9a5;--red:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#172d4d 0,#0b1220 42%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1240px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:24px}.brand{font-weight:800;letter-spacing:.08em;color:#fff}.brand span{color:var(--cyan)}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:8px 0}.sub{color:var(--muted);max-width:760px}.tag{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px}.panel{background:linear-gradient(180deg,rgba(23,36,58,.96),rgba(16,27,44,.96));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px #0003}
+h2{font-size:17px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px;color:#dbeaff}
+label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin:13px 0 6px}
+input,select,textarea{width:100%;background:#0c1728;color:var(--text);border:1px solid #344a68;border-radius:10px;padding:11px 12px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #62a8ff22}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.radio{display:flex;gap:8px;align-items:center;background:#0c1728;border:1px solid #344a68;padding:10px;border-radius:10px;color:var(--text);font-size:13px}.radio input{width:auto;margin:0}
+button{border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(135deg,#438cf0,#2d65c5);color:#fff;font-weight:800;cursor:pointer;font:inherit}button:hover{filter:brightness(1.1)}button.secondary{background:#243750;border:1px solid #3a5271}button.small{padding:7px 10px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.hint{font-size:12px;color:var(--muted);margin-top:8px}.error{color:var(--red);font-size:13px;margin-top:10px;min-height:18px}
+.content{display:grid;gap:18px}.diagram-wrap{overflow:auto;background:#0b1525;border:1px solid var(--line);border-radius:13px;padding:8px}
+svg{display:block;width:100%;min-width:520px;height:auto;min-height:400px}.state{fill:#172b45;stroke:#75b7ff;stroke-width:2.2}.state.detect{fill:#123b3a;stroke:#61e0d0}.state text{fill:#fff;font-size:14px;font-weight:800}.edge{fill:none;stroke:#9bb3d1;stroke-width:1.8;marker-end:url(#arrow)}.edge.detect{stroke:var(--cyan)}.edge-label{fill:#dceaff;font-size:12px;font-weight:700;paint-order:stroke;stroke:#0b1525;stroke-width:4px;stroke-linejoin:round}.start{stroke:var(--green);stroke-width:2.2;fill:none;marker-end:url(#startArrow)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tab{background:#1a2a42;color:#b9cbe2;border:1px solid #344a68;padding:8px 12px;border-radius:9px;font-size:13px}.tab.active{background:#244e7f;color:#fff;border-color:#62a8ff}
+table{width:100%;border-collapse:collapse;font-size:13px;overflow:hidden;border-radius:10px}th,td{text-align:center;padding:10px;border-bottom:1px solid #2b3d57}th{color:#9fcaff;background:#0c1728}td{color:#e4edfa}tr:last-child td{border-bottom:0}.table-scroll{overflow:auto}
+pre{white-space:pre;overflow:auto;background:#081321;border:1px solid #263a54;border-radius:12px;padding:15px;color:#d7e8ff;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:480px}
+.simline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.simline input{max-width:420px}.summary{color:var(--cyan);font-weight:700;margin:10px 0}.pill{display:inline-block;border:1px solid #34506f;border-radius:99px;padding:3px 8px;font-size:11px;color:#b8cbe4}
+footer{margin-top:24px;color:#7388a4;font-size:12px;text-align:center}a{color:#84bdff}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.tag{white-space:normal}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">SILICON <span>SIMPLIFIED</span></div><div class="tag">Interactive VLSI Learning Tool · Runs in your browser</div></div>
+  <div class="eyebrow">Finite State Machine Lab</div>
+  <h1>Sequence Detector Designer</h1>
+  <p class="sub">Design Mealy and Moore sequence detectors, explore overlapping and non-overlapping detection, inspect every directed transition, simulate input streams, and generate synthesizable Verilog.</p>
+
+  <div class="layout">
+    <aside class="panel">
+      <h2>Design configuration</h2>
+      <label for="pattern">Binary sequence to detect</label>
+      <input id="pattern" value="1011" maxlength="32" autocomplete="off" spellcheck="false">
+      <div class="row">
+        <div><label for="machine">FSM architecture</label><select id="machine"><option>Mealy</option><option>Moore</option></select></div>
+        <div><label for="overlap">Detection mode</label><select id="overlap"><option value="yes">Overlapping</option><option value="no">Non-overlapping</option></select></div>
+      </div>
+      <label>State encoding</label>
+      <select id="encoding"><option value="binary">Binary</option><option value="onehot">One-hot</option><option value="gray">Gray</option></select>
+      <div class="actions"><button id="generate">Generate FSM</button><button class="secondary" id="reset">Reset</button></div>
+      <div class="error" id="error" role="alert"></div>
+      <p class="hint">Use a binary pattern of 1–32 bits. Each transition is drawn independently, including reverse-direction transitions and self-loops.</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h3>Input stream simulator</h3>
+      <label for="stream">Serial input bits</label>
+      <input id="stream" value="1011011011" autocomplete="off" spellcheck="false">
+      <div class="actions"><button id="simulate" class="secondary">Run simulation</button></div>
+      <div class="hint">Simulation starts from the reset state and reports the state reached and detection output after each input bit.</div>
+    </aside>
+
+    <main class="content">
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2>State transition diagram</h2><span class="pill" id="diagram-meta">Mealy · Overlapping</span></div>
+        <div class="diagram-wrap" id="diagram"></div>
+        <div class="hint">Arrow labels: input/output for Mealy; input only for Moore. Green arrow marks the reset/initial state. Moore detection state is highlighted.</div>
+      </section>
+      <section class="panel">
+        <div class="tabs"><button class="tab active" data-tab="table">Transition table</button><button class="tab" data-tab="simulation">Simulation trace</button><button class="tab" data-tab="verilog">Verilog RTL</button><button class="tab" data-tab="testbench">Testbench</button></div>
+        <div id="table" class="tabpane"></div>
+        <div id="simulation" class="tabpane" hidden></div>
+        <div id="verilog" class="tabpane" hidden><div class="actions" style="margin:0 0 10px"><button class="small" data-copy="rtl">Copy RTL</button></div><pre id="rtl"></pre></div>
+        <div id="testbench" class="tabpane" hidden><div class="actions" style="margin:0 0 10px"><button class="small" data-copy="tb">Copy testbench</button></div><pre id="tb"></pre></div>
+      </section>
+    </main>
+  </div>
+  <footer>Silicon Simplified · FSM Sequence Detector Designer · All calculations run locally in your browser.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let machine=null, lastTrace=[];
+function lps(text,pattern){for(let n=Math.min(text.length,pattern.length-1);n>0;n--)if(text.endsWith(pattern.slice(0,n)))return n;return 0}
+function fallback(p){return lps(p,p)}
+function build(pattern,kind,overlap){
+  pattern=pattern.trim();
+  if(!pattern||!/^[01]+$/.test(pattern))throw Error("Enter a non-empty binary sequence containing only 0 and 1.");
+  if(pattern.length>32)throw Error("Use 32 bits or fewer so the diagram remains readable.");
+  const n=pattern.length, fb=overlap?fallback(pattern):0, names=kind==="Mealy"?Array.from({length:n},(_,i)=>"S"+i):[...Array.from({length:n},(_,i)=>"S"+i),"SD"];
+  const transitions={},outputs={};
+  if(kind==="Mealy"){
+    for(let s=0;s<n;s++){transitions[s]={};for(const b of "01"){const candidate=pattern.slice(0,s)+b;transitions[s][b]=candidate===pattern?{next:fb,out:1}:{next:lps(candidate,pattern),out:0};}outputs[s]=0;}
+  }else{
+    const d=n;
+    for(let s=0;s<=n;s++){transitions[s]={};const base=s===d?fb:s;for(const b of "01"){const candidate=pattern.slice(0,base)+b;transitions[s][b]={next:candidate===pattern?d:lps(candidate,pattern)};}outputs[s]=s===d?1:0;}
+  }
+  return {pattern,kind,overlap,names,transitions,outputs,initial:0};
+}
+function encodings(m,mode){
+  const count=m.names.length, width=Math.max(1,Math.ceil(Math.log2(count)));
+  return m.names.map((_,i)=>{
+    if(mode==="onehot")return (1n<<BigInt(i)).toString(2).padStart(count,"0");
+    if(mode==="gray")return (i^(i>>1)).toString(2).padStart(width,"0");
+    return i.toString(2).padStart(width,"0");
+  });
+}
+function runSimulation(m,data){
+  data=data.replace(/\s+/g,"");if(!/^[01]*$/.test(data))throw Error("Simulation stream must contain only 0 and 1.");
+  let state=m.initial;const rows=[];
+  [...data].forEach((bit,i)=>{const before=state,t=m.transitions[state][bit];state=t.next;const detect=m.kind==="Mealy"?t.out:m.outputs[state];rows.push({cycle:i+1,bit,before,after:state,detect});});
+  return rows;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderTable(m){
+  let html=m.kind==="Mealy"?'<div class="table-scroll"><table><thead><tr><th>Present state</th><th>Input 0 → Next / Output</th><th>Input 1 → Next / Output</th></tr></thead><tbody>':'<div class="table-scroll"><table><thead><tr><th>Present state</th><th>Output</th><th>Input 0 → Next state</th><th>Input 1 → Next state</th></tr></thead><tbody>';
+  m.names.forEach((name,s)=>{const a=m.transitions[s]["0"],b=m.transitions[s]["1"];html+='<tr><td><b>'+name+'</b></td>';if(m.kind==="Moore")html+='<td>'+m.outputs[s]+'</td>';html+='<td>'+m.names[a.next]+(m.kind==="Mealy"?" / "+a.out:"")+'</td><td>'+m.names[b.next]+(m.kind==="Mealy"?" / "+b.out:"")+'</td></tr>';});
+  $("table").innerHTML=html+"</tbody></table></div>";
+}
+function svgDiagram(m){
+  const count=m.names.length,W=Math.max(650,Math.min(1050,count*115)),H=Math.max(430,Math.min(700,count*68)),cx=W/2,cy=H/2+8,rx=Math.max(150,W*.36),ry=Math.max(115,H*.34),r=Math.max(24,Math.min(34,300/Math.max(5,count)));
+  const pos=m.names.map((_,i)=>count===1?[cx,cy]:[cx+rx*Math.cos(-Math.PI/2+2*Math.PI*i/count),cy+ry*Math.sin(-Math.PI/2+2*Math.PI*i/count)]);
+  let edges="";
+  for(let s=0;s<count;s++)for(const bit of "01"){
+    const d=m.transitions[s][bit].next, [x1,y1]=pos[s],[x2,y2]=pos[d], t=m.transitions[s][bit], label=m.kind==="Mealy"?bit+"/"+t.out:bit;
+    if(s===d){
+      const side=bit==="0"?-1:1, startX=x1+side*r*.62, endX=x1-side*r*.62, top=y1-r*(2.15+(bit==="1"?1.0:0));
+      const path=`M ${startX} ${y1-r*.65} C ${x1+side*r*2.7} ${top-r*.6}, ${x1-side*r*2.7} ${top-r*.6}, ${endX} ${y1-r*.65}`;
+      edges+=`<path class="edge" d="${path}"/><text class="edge-label" x="${x1+side*r*2.3}" y="${top-8}" text-anchor="middle">${label}</text>`;
+    }else{
+      const dx=x2-x1,dy=y2-y1,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist,px=-uy,py=ux;
+      const reverse=m.transitions[d]&&["0","1"].some(b=>m.transitions[d][b].next===s);
+      const sign=(bit==="0"?-1:1), curve=reverse?sign*25:sign*12;
+      const sx=x1+ux*r,sy=y1+uy*r,ex=x2-ux*r,ey=y2-uy*r,mx=(sx+ex)/2+px*curve,my=(sy+ey)/2+py*curve;
+      const lx=mx+px*10,ly=my+py*10;
+      edges+=`<path class="edge" d="M ${sx} ${sy} Q ${mx} ${my} ${ex} ${ey}"/><text class="edge-label" x="${lx}" y="${ly}" text-anchor="middle">${label}</text>`;
+    }
+  }
+  let nodes="";
+  m.names.forEach((name,i)=>{const [x,y]=pos[i],detect=m.kind==="Moore"&&m.outputs[i]===1;nodes+=`<circle class="state ${detect?"detect":""}" cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">${name}</text>`;});
+  const [ix,iy]=pos[0],start=`<path class="start" d="M ${ix-r-52} ${iy} L ${ix-r-7} ${iy}"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Generated FSM state transition diagram"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#9bb3d1"/></marker><marker id="startArrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#66d9a5"/></marker></defs>${edges}${start}${nodes}</svg>`;
+}
+function generateRTL(m,mode){
+  const codes=encodings(m,mode), count=m.names.length,width=mode==="onehot"?count:Math.max(1,Math.ceil(Math.log2(count)));
+  const cw=n=>width+"'b"+n;
+  let a=["// Generated by Silicon Simplified FSM Sequence Detector Designer",`// Pattern: ${m.pattern}`,`// Architecture: ${m.kind} | ${m.overlap?"overlapping":"non-overlapping"} | Encoding: ${mode}`,"module sequence_detector (","    input wire clk,","    input wire rst,","    input wire din,",m.kind==="Mealy"?"    output reg detect":"    output wire detect",");",`    localparam STATE_WIDTH = ${width};`,`    reg [STATE_WIDTH-1:0] state, next_state;`];
+  m.names.forEach((n,i)=>a.push(`    localparam [STATE_WIDTH-1:0] ${n} = ${cw(codes[i])};`));
+  if(m.kind==="Moore")a.push(`    assign detect = (state == ${m.names[m.outputs.findIndex(v=>v===1)]});`);
+  a.push("","    always @(*) begin","        next_state = state;");if(m.kind==="Mealy")a.push("        detect = 1'b0;");
+  a.push("        case (state)");
+  m.names.forEach((n,s)=>{a.push(`            ${n}: begin`,`                case (din)`);for(const bit of "01"){const t=m.transitions[s][bit];a.push(`                    1'b${bit}: begin`,`                        next_state = ${m.names[t.next]};`);if(m.kind==="Mealy")a.push(`                        detect = 1'b${t.out};`);a.push("                    end");}a.push("                endcase","            end");});
+  a.push("            default: begin",`                next_state = ${m.names[0]};`);if(m.kind==="Mealy")a.push("                detect = 1'b0;");a.push("            end","        endcase","    end","","    always @(posedge clk or posedge rst) begin","        if (rst)","            state <= "+m.names[0]+";","        else","            state <= next_state;","    end","","endmodule");
+  return a.join("\n");
+}
+function generateTB(m){
+  const bits=$("stream").value.replace(/\s+/g,"")||m.pattern;
+  return `\`timescale 1ns/1ps
+module tb_sequence_detector;
+  reg clk = 0;
+  reg rst = 1;
+  reg din = 0;
+  wire detect;
+
+  sequence_detector dut(.clk(clk), .rst(rst), .din(din), .detect(detect));
+  always #5 clk = ~clk;
+
+  initial begin
+    $dumpfile("sequence_detector.vcd");
+    $dumpvars(0, tb_sequence_detector);
+    repeat (2) @(negedge clk);
+    rst = 0;
+    ${[...bits].map(b=>`din = 1'b${b}; @(negedge clk);`).join("\n    ")}
+    $finish;
+  end
+endmodule
+`;
+}
+function renderSimulation(rows,m){
+  if(!rows.length){$("simulation").innerHTML='<p class="hint">Enter an input stream and run the simulator.</p>';return;}
+  const hits=rows.filter(x=>x.detect).length;
+  let html=`<div class="summary">Detected ${hits} time(s) in ${rows.length} input cycles.</div><div class="table-scroll"><table><thead><tr><th>Cycle</th><th>DIN</th><th>Present state</th><th>Next state</th><th>Detect</th></tr></thead><tbody>`;
+  rows.forEach(x=>html+=`<tr><td>${x.cycle}</td><td>${x.bit}</td><td>${m.names[x.before]}</td><td>${m.names[x.after]}</td><td style="color:${x.detect?"#61e0d0":"#9db0c9"};font-weight:800">${x.detect}</td></tr>`);
+  $("simulation").innerHTML=html+"</tbody></table></div>";
+}
+function render(){
+  $("error").textContent="";
+  try{
+    machine=build($("pattern").value,$("machine").value,$("overlap").value==="yes");
+    $("diagram").innerHTML=svgDiagram(machine);
+    $("diagram-meta").textContent=`${machine.kind} · ${machine.overlap?"Overlapping":"Non-overlapping"} · ${machine.names.length} states`;
+    renderTable(machine);
+    $("rtl").textContent=generateRTL(machine,$("encoding").value);
+    $("tb").textContent=generateTB(machine);
+    const stream=$("stream").value.replace(/\s+/g,"");
+    lastTrace=runSimulation(machine,stream);renderSimulation(lastTrace,machine);
+  }catch(e){$("error").textContent=e.message;throw e;}
+}
+function activateTab(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tabpane").forEach(p=>p.hidden=p.id!==name);}
+$("generate").addEventListener("click",()=>{try{render();}catch(e){}});
+$("reset").addEventListener("click",()=>{$("pattern").value="1011";$("machine").value="Mealy";$("overlap").value="yes";$("encoding").value="binary";$("stream").value="1011011011";try{render();}catch(e){}});
+$("simulate").addEventListener("click",()=>{try{if(!machine)render();lastTrace=runSimulation(machine,$("stream").value);renderSimulation(lastTrace,machine);activateTab("simulation");$("error").textContent="";}catch(e){$("error").textContent=e.message;}});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const text=$(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(text);b.textContent="Copied!";setTimeout(()=>b.textContent=b.dataset.copy==="rtl"?"Copy RTL":"Copy testbench",1300);}catch(e){b.textContent="Select and copy";}}));
+try{render();}catch(e){}
+</script>
+</body>
+</html>
